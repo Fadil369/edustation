@@ -1,0 +1,25 @@
+{
+  "hero": {
+    "heading": "Ajyal Althoraya international school",
+    "bullets": [
+      "Global American curriculum",
+      "Teaching the Arabic language and the Holy Quran",
+      "Teaching the curriculum in an easy and interesting way"
+    ],
+    "subtitle": "American SAVVAS curricula in English, science, and mathematics."
+  },
+  "contact": {
+    "phone": "+966501961908",
+    "email": "info@ajyal.edu.sa",
+    "address": "7280 Ibn Rashiq-Riyadh, Saudi Arabia"
+  },
+  "mission": "Providing high-quality educational product; creative methods of learning; community participation",
+  "vision": "To deliver an exciting environment focusing on high educational standards",
+  "navigation": [
+    "Home",
+    "About",
+    "Academics",
+    "Parents Services",
+    "Contact"
+  ]
+}
