@@ -2,6 +2,8 @@ import { useKV } from '@github/spark/hooks'
 import { Course, Assignment, Submission } from '@/lib/types'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Book, FileText, Users, ChartBar } from '@phosphor-icons/react'
+import ChatButton from './ChatButton'
+import { ChatContext } from '@/lib/ai-types'
 
 export default function AdminDashboard() {
   const [courses] = useKV<Course[]>('courses', [])
@@ -23,13 +25,28 @@ export default function AdminDashboard() {
   const uniqueTeachers = new Set((courses || []).map(c => c.teacherId)).size
   const uniqueStudents = new Set((submissions || []).map(s => s.studentId)).size
 
+  const chatContext: ChatContext = {
+    userRole: 'admin',
+    userId: 'admin-1',
+    userName: 'Demo Admin',
+    recentActivity: [
+      `${totalCourses} courses`,
+      `${totalAssignments} assignments`,
+      `${uniqueTeachers} teachers`,
+      `${uniqueStudents} students`
+    ]
+  }
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
-        <p className="text-muted-foreground">
-          Platform-wide analytics and overview
-        </p>
+      <div className="flex items-start justify-between">
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
+          <p className="text-muted-foreground">
+            Platform-wide analytics and overview
+          </p>
+        </div>
+        <ChatButton agentType="admin-assistant" context={chatContext} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

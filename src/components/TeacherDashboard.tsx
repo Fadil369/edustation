@@ -11,6 +11,8 @@ import CreateAssignmentDialog from './CreateAssignmentDialog'
 import CreateAnnouncementDialog from './CreateAnnouncementDialog'
 import GradeSubmissionDialog from './GradeSubmissionDialog'
 import { format } from 'date-fns'
+import ChatButton from './ChatButton'
+import { ChatContext } from '@/lib/ai-types'
 
 export default function TeacherDashboard() {
   const [courses] = useKV<Course[]>('courses', [])
@@ -29,6 +31,14 @@ export default function TeacherDashboard() {
     myAssignments.some(a => a.id === s.assignmentId) && s.grade === undefined
   )
 
+  const chatContext: ChatContext = {
+    userRole: 'teacher',
+    userId: 'teacher-1',
+    userName: 'Demo Teacher',
+    currentCourses: myCourses.map(c => c.id),
+    currentAssignments: myAssignments.map(a => a.id)
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -39,6 +49,7 @@ export default function TeacherDashboard() {
           </p>
         </div>
         <div className="flex gap-2">
+          <ChatButton agentType="teaching-assistant" context={chatContext} />
           <Button onClick={() => setShowAnnouncementDialog(true)}>
             <Megaphone className="mr-2 h-4 w-4" />
             New Announcement
