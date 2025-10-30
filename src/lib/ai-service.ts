@@ -39,13 +39,15 @@ export class AIService {
   /**
    * Generate a contextual response based on the user's message
    * This is a mock implementation - in production, this would call a real AI API
+   * @param userMessage - The user's message
+   * @param agentType - The type of agent responding
+   * @param conversationHistory - Previous messages (reserved for future use with real AI API)
    */
   private generateResponse(
     userMessage: string,
     agentType: AgentType,
-    conversationHistory: Message[]
+    conversationHistory: Message[] // eslint-disable-line @typescript-eslint/no-unused-vars
   ): string {
-    const agentConfig = AGENT_CONFIGS[agentType]
     const lowerMessage = userMessage.toLowerCase()
 
     // Context-aware responses based on agent type and user message

@@ -10,6 +10,7 @@ import { Badge } from './ui/badge'
 import { X, PaperPlaneRight, Sparkle, Robot } from '@phosphor-icons/react'
 import { format } from 'date-fns'
 import { cn } from '@/lib/utils'
+import { v4 as uuidv4 } from 'uuid'
 
 interface ChatInterfaceProps {
   agentType: AgentType
@@ -43,7 +44,7 @@ export default function ChatInterface({ agentType, context, onClose }: ChatInter
     if (!input.trim() || isLoading) return
 
     const userMessage: Message = {
-      id: crypto.randomUUID(),
+      id: uuidv4(),
       role: 'user',
       content: input.trim(),
       timestamp: Date.now()
@@ -63,7 +64,7 @@ export default function ChatInterface({ agentType, context, onClose }: ChatInter
     } catch (error) {
       console.error('Error sending message:', error)
       const errorMessage: Message = {
-        id: crypto.randomUUID(),
+        id: uuidv4(),
         role: 'assistant',
         content: 'Sorry, I encountered an error. Please try again.',
         timestamp: Date.now(),
