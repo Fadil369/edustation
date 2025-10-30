@@ -139,11 +139,11 @@ export default function PartnerProgram() {
   const nextTierData = partnerTiers[partnerTiers.findIndex(t => t.id === currentPartner?.tier) + 1]
 
   const referralProgress = nextTierData 
-    ? (currentPartner?.totalReferrals / nextTierData.requirements.referrals) * 100
+    ? ((currentPartner?.totalReferrals || 0) / nextTierData.requirements.referrals) * 100
     : 100
 
   const revenueProgress = nextTierData
-    ? (currentPartner?.totalRevenue / nextTierData.requirements.revenue) * 100
+    ? ((currentPartner?.totalRevenue || 0) / nextTierData.requirements.revenue) * 100
     : 100
 
   return (

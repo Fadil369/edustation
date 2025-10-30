@@ -1,4 +1,4 @@
-import { UserRole } from '../components/lib/types'
+import { UserRole } from '@/lib/types'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
 import { Button } from '../components/ui/button'
 import { BookOpen, ChalkboardTeacher, UserGear } from '@phosphor-icons/react'

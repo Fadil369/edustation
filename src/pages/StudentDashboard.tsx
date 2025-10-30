@@ -1,5 +1,5 @@
 import { useKV } from '@github/spark/hooks'
-import { Course, Assignment, Submission, Announcement } from '../components/lib/types'
+import { Course, Assignment, Submission, Announcement } from '@/lib/types'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
 import { Badge } from '../components/ui/badge'
 import { Button } from '../components/ui/button'
