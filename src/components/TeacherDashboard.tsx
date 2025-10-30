@@ -4,12 +4,14 @@ import { Course, Assignment, Submission, Announcement } from '@/lib/types'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
-import { Book, FileText, Users, Megaphone, Plus } from '@phosphor-icons/react'
+import { Book, FileText, Users, Megaphone, Plus, FolderOpen, Sparkle } from '@phosphor-icons/react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
 import CreateCourseDialog from './CreateCourseDialog'
 import CreateAssignmentDialog from './CreateAssignmentDialog'
 import CreateAnnouncementDialog from './CreateAnnouncementDialog'
 import GradeSubmissionDialog from './GradeSubmissionDialog'
+import ContentLibrary from './ContentLibrary'
+import AIIntegration from './AIIntegration'
 import { format } from 'date-fns'
 
 export default function TeacherDashboard() {
@@ -97,6 +99,14 @@ export default function TeacherDashboard() {
           <TabsTrigger value="courses">Courses</TabsTrigger>
           <TabsTrigger value="assignments">Assignments</TabsTrigger>
           <TabsTrigger value="submissions">Submissions</TabsTrigger>
+          <TabsTrigger value="content">
+            <FolderOpen className="mr-2 h-4 w-4" />
+            Content Library
+          </TabsTrigger>
+          <TabsTrigger value="ai">
+            <Sparkle className="mr-2 h-4 w-4" />
+            AI Tools
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="courses" className="space-y-4">
@@ -306,6 +316,14 @@ export default function TeacherDashboard() {
               )}
             </div>
           )}
+        </TabsContent>
+
+        <TabsContent value="content">
+          <ContentLibrary />
+        </TabsContent>
+
+        <TabsContent value="ai">
+          <AIIntegration />
         </TabsContent>
       </Tabs>
 
