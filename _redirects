@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects and rewrites
+# https://developers.cloudflare.com/pages/platform/redirects/
+
+# SPA fallback - redirect all routes to index.html
+/*    /index.html   200
+
+# API endpoints (if you add Cloudflare Workers API)
+/api/*  https://api.brainsait.com/:splat  200
