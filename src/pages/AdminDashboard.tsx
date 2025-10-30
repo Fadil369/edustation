@@ -1,14 +1,25 @@
+import { useState } from 'react'
 import { useKV } from '@github/spark/hooks'
 import { Course, Assignment, Submission } from '../components/lib/types'
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
-import { Book, FileText, Users, ChartBar } from '@phosphor-icons/react'
-import ChatButton from './ChatButton'
+import { Button } from '../components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
+import { Book, FileText, Users, ChartBar, Sparkle, Storefront, Handshake, Buildings, GitBranch, FolderOpen } from '@phosphor-icons/react'
+import ContentLibrary from '../components/ContentLibrary'
+import ExternalIntegrations from '../components/ExternalIntegrations'
+import AIIntegration from '../components/AIIntegration'
+import OrganizationManagement from '../components/OrganizationManagement'
+import PricingTiers from '../components/PricingTiers'
+import AppMarketplace from '../components/AppMarketplace'
+import PartnerProgram from '../components/PartnerProgram'
+import ChatButton from '../components/ChatButton'
 import { ChatContext } from '@/lib/ai-types'
 
 export default function AdminDashboard() {
   const [courses] = useKV<Course[]>('courses', [])
   const [assignments] = useKV<Assignment[]>('assignments', [])
   const [submissions] = useKV<Submission[]>('submissions', [])
+  const [activeTab, setActiveTab] = useState('overview')
 
   const totalCourses = (courses || []).length
   const totalAssignments = (assignments || []).length
@@ -43,13 +54,26 @@ export default function AdminDashboard() {
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
           <p className="text-muted-foreground">
-            Platform-wide analytics and overview
+            Platform-wide analytics and management
           </p>
         </div>
         <ChatButton agentType="admin-assistant" context={chatContext} />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <TabsList className="grid w-full grid-cols-4 lg:grid-cols-8">
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="content">Content</TabsTrigger>
+          <TabsTrigger value="integrations">Integrations</TabsTrigger>
+          <TabsTrigger value="ai">AI</TabsTrigger>
+          <TabsTrigger value="organizations">Tenancy</TabsTrigger>
+          <TabsTrigger value="pricing">Pricing</TabsTrigger>
+          <TabsTrigger value="marketplace">Marketplace</TabsTrigger>
+          <TabsTrigger value="partners">Partners</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="overview" className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Courses</CardTitle>
@@ -163,6 +187,36 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
       </div>
+        </TabsContent>
+
+        <TabsContent value="content">
+          <ContentLibrary />
+        </TabsContent>
+
+        <TabsContent value="integrations">
+          <ExternalIntegrations />
+        </TabsContent>
+
+        <TabsContent value="ai">
+          <AIIntegration />
+        </TabsContent>
+
+        <TabsContent value="organizations">
+          <OrganizationManagement />
+        </TabsContent>
+
+        <TabsContent value="pricing">
+          <PricingTiers />
+        </TabsContent>
+
+        <TabsContent value="marketplace">
+          <AppMarketplace />
+        </TabsContent>
+
+        <TabsContent value="partners">
+          <PartnerProgram />
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }
