@@ -1,6 +1,6 @@
-import { UserRole } from '@/lib/types'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Button } from './ui/button'
+import { UserRole } from '../components/lib/types'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
+import { Button } from '../components/ui/button'
 import { BookOpen, ChalkboardTeacher, UserGear } from '@phosphor-icons/react'
 
 interface RoleSelectorProps {

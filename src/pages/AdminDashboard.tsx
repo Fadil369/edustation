@@ -1,6 +1,6 @@
 import { useKV } from '@github/spark/hooks'
-import { Course, Assignment, Submission } from '@/lib/types'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
+import { Course, Assignment, Submission } from '../components/lib/types'
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Book, FileText, Users, ChartBar } from '@phosphor-icons/react'
 import ChatButton from './ChatButton'
 import { ChatContext } from '@/lib/ai-types'
