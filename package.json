@@ -1,7 +1,14 @@
 {
-    "name": "spark-template",
-    "private": true,
-    "version": "0.0.0",
+    "name": "brainsait-edustation",
+    "private": false,
+    "version": "1.0.0",
+    "description": "AI-Powered Learning Management Platform for Modern Education",
+    "author": "BrainSAIT Team <support@brainsait.com>",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Fadil369/edustation.git"
+    },
     "type": "module",
     "scripts": {
         "dev": "vite",

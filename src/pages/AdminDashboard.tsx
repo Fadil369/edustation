@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import { useKV } from '@github/spark/hooks'
-import { Course, Assignment, Submission } from '@/lib/types'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
-import { Button } from './ui/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
+import { Course, Assignment, Submission } from '../components/lib/types'
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
+import { Button } from '../components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 import { Book, FileText, Users, ChartBar, Sparkle, Storefront, Handshake, Buildings, GitBranch, FolderOpen } from '@phosphor-icons/react'
-import ContentLibrary from './ContentLibrary'
-import ExternalIntegrations from './ExternalIntegrations'
-import AIIntegration from './AIIntegration'
-import OrganizationManagement from './OrganizationManagement'
-import PricingTiers from './PricingTiers'
-import AppMarketplace from './AppMarketplace'
-import PartnerProgram from './PartnerProgram'
+import ContentLibrary from '../components/ContentLibrary'
+import ExternalIntegrations from '../components/ExternalIntegrations'
+import AIIntegration from '../components/AIIntegration'
+import OrganizationManagement from '../components/OrganizationManagement'
+import PricingTiers from '../components/PricingTiers'
+import AppMarketplace from '../components/AppMarketplace'
+import PartnerProgram from '../components/PartnerProgram'
+import ChatButton from '../components/ChatButton'
+import { ChatContext } from '@/lib/ai-types'
 
 export default function AdminDashboard() {
   const [courses] = useKV<Course[]>('courses', [])
@@ -34,13 +36,28 @@ export default function AdminDashboard() {
   const uniqueTeachers = new Set((courses || []).map(c => c.teacherId)).size
   const uniqueStudents = new Set((submissions || []).map(s => s.studentId)).size
 
+  const chatContext: ChatContext = {
+    userRole: 'admin',
+    userId: 'admin-1',
+    userName: 'Demo Admin',
+    recentActivity: [
+      `${totalCourses} courses`,
+      `${totalAssignments} assignments`,
+      `${uniqueTeachers} teachers`,
+      `${uniqueStudents} students`
+    ]
+  }
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
-        <p className="text-muted-foreground">
-          Platform-wide analytics and management
-        </p>
+      <div className="flex items-start justify-between">
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
+          <p className="text-muted-foreground">
+            Platform-wide analytics and management
+          </p>
+        </div>
+        <ChatButton agentType="admin-assistant" context={chatContext} />
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>

@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import { useKV } from '@github/spark/hooks'
-import { Course, Assignment, Submission, Announcement } from '@/lib/types'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
-import { Button } from './ui/button'
-import { Badge } from './ui/badge'
+import { Course, Assignment, Submission, Announcement } from '../components/lib/types'
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
+import { Button } from '../components/ui/button'
+import { Badge } from '../components/ui/badge'
 import { Book, FileText, Users, Megaphone, Plus, FolderOpen, Sparkle } from '@phosphor-icons/react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
-import CreateCourseDialog from './CreateCourseDialog'
-import CreateAssignmentDialog from './CreateAssignmentDialog'
-import CreateAnnouncementDialog from './CreateAnnouncementDialog'
-import GradeSubmissionDialog from './GradeSubmissionDialog'
-import ContentLibrary from './ContentLibrary'
-import AIIntegration from './AIIntegration'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
+import CreateCourseDialog from '../components/CreateCourseDialog'
+import CreateAssignmentDialog from '../components/CreateAssignmentDialog'
+import CreateAnnouncementDialog from '../components/CreateAnnouncementDialog'
+import GradeSubmissionDialog from '../components/GradeSubmissionDialog'
+import ContentLibrary from '../components/ContentLibrary'
+import AIIntegration from '../components/AIIntegration'
 import { format } from 'date-fns'
+import ChatButton from '../components/ChatButton'
+import { ChatContext } from '@/lib/ai-types'
 
 export default function TeacherDashboard() {
   const [courses] = useKV<Course[]>('courses', [])
@@ -31,6 +33,14 @@ export default function TeacherDashboard() {
     myAssignments.some(a => a.id === s.assignmentId) && s.grade === undefined
   )
 
+  const chatContext: ChatContext = {
+    userRole: 'teacher',
+    userId: 'teacher-1',
+    userName: 'Demo Teacher',
+    currentCourses: myCourses.map(c => c.id),
+    currentAssignments: myAssignments.map(a => a.id)
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -41,6 +51,7 @@ export default function TeacherDashboard() {
           </p>
         </div>
         <div className="flex gap-2">
+          <ChatButton agentType="teaching-assistant" context={chatContext} />
           <Button onClick={() => setShowAnnouncementDialog(true)}>
             <Megaphone className="mr-2 h-4 w-4" />
             New Announcement

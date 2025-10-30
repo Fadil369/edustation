@@ -1,13 +1,15 @@
 import { useKV } from '@github/spark/hooks'
-import { Course, Assignment, Submission, Announcement } from '@/lib/types'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Badge } from './ui/badge'
-import { Button } from './ui/button'
-import { Separator } from './ui/separator'
+import { Course, Assignment, Submission, Announcement } from '../components/lib/types'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
+import { Badge } from '../components/ui/badge'
+import { Button } from '../components/ui/button'
+import { Separator } from '../components/ui/separator'
 import { Book, FileText, Calendar, Megaphone, ChartBar } from '@phosphor-icons/react'
 import { format, isPast } from 'date-fns'
 import { useState } from 'react'
-import AssignmentSubmitDialog from './AssignmentSubmitDialog'
+import AssignmentSubmitDialog from '../components/AssignmentSubmitDialog'
+import ChatButton from '../components/ChatButton'
+import { ChatContext } from '@/lib/ai-types'
 
 export default function StudentDashboard() {
   const [courses] = useKV<Course[]>('courses', [])
@@ -47,13 +49,24 @@ export default function StudentDashboard() {
     return 'text-destructive'
   }
 
+  const chatContext: ChatContext = {
+    userRole: 'student',
+    userId: 'student-1',
+    userName: 'Demo Student',
+    currentCourses: enrolledCourseIds,
+    currentAssignments: myAssignments.map(a => a.id)
+  }
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight">Student Dashboard</h2>
-        <p className="text-muted-foreground">
-          Welcome back! Here's your academic overview.
-        </p>
+      <div className="flex items-start justify-between">
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight">Student Dashboard</h2>
+          <p className="text-muted-foreground">
+            Welcome back! Here's your academic overview.
+          </p>
+        </div>
+        <ChatButton agentType="study-assistant" context={chatContext} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
