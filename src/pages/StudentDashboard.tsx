@@ -1,13 +1,13 @@
 import { useKV } from '@github/spark/hooks'
-import { Course, Assignment, Submission, Announcement } from '@/lib/types'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card'
-import { Badge } from './ui/badge'
-import { Button } from './ui/button'
-import { Separator } from './ui/separator'
+import { Course, Assignment, Submission, Announcement } from '../components/lib/types'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
+import { Badge } from '../components/ui/badge'
+import { Button } from '../components/ui/button'
+import { Separator } from '../components/ui/separator'
 import { Book, FileText, Calendar, Megaphone, ChartBar } from '@phosphor-icons/react'
 import { format, isPast } from 'date-fns'
 import { useState } from 'react'
-import AssignmentSubmitDialog from './AssignmentSubmitDialog'
+import AssignmentSubmitDialog from '../components/AssignmentSubmitDialog'
 
 export default function StudentDashboard() {
   const [courses] = useKV<Course[]>('courses', [])
