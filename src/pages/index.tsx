@@ -2,14 +2,14 @@
 import { useState } from 'react'
 import { Button } from '../components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
-import { GraduationCap, BookOpen, Globe, Sparkles } from '@phosphor-icons/react'
+import { GraduationCap, BookOpen, Globe, Question } from '@phosphor-icons/react'
 import ajyalContent from '../../ajyal_content.json'
 
 interface LandingPageProps {
-  onGetStarted: () => void
+  onContinue: () => void
 }
 
-export default function LandingPage({ onGetStarted }: LandingPageProps) {
+export default function LandingPage({ onContinue }: LandingPageProps) {
   const [language, setLanguage] = useState<'en' | 'ar'>('en')
 
   const content = {
@@ -34,7 +34,7 @@ export default function LandingPage({ onGetStarted }: LandingPageProps) {
         {
           title: 'Interactive Learning',
           description: ajyalContent.hero.bullets[2],
-          icon: Sparkles
+          icon: Question
         },
         {
           title: 'AI-Powered Education',
@@ -69,7 +69,7 @@ export default function LandingPage({ onGetStarted }: LandingPageProps) {
         {
           title: 'تعليم تفاعلي',
           description: ajyalContent.hero.bullets[2],
-          icon: Sparkles
+          icon: Question
         },
         {
           title: 'تعليم مدعوم بالذكاء الاصطناعي',
@@ -151,7 +151,7 @@ export default function LandingPage({ onGetStarted }: LandingPageProps) {
           
           <Button 
             size="lg" 
-            onClick={onGetStarted}
+            onClick={onContinue}
             className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-10 py-6 text-lg shadow-xl hover:shadow-2xl transition-all"
           >
             {t.getStarted}
