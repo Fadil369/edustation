@@ -1,0 +1,28 @@
+name = "edustation-ajyal"
+compatibility_date = "2024-10-30"
+pages_build_output_dir = "dist"
+
+# Cloudflare Pages Configuration
+# For more details: https://developers.cloudflare.com/pages/
+
+[build]
+command = "yarn build"
+cwd = ""
+watch_dir = "src"
+
+[env.production]
+name = "edustation-ajyal-production"
+vars = { NODE_ENV = "production" }
+
+[env.preview]
+name = "edustation-ajyal-preview"
+
+# Environment variables should be configured in Cloudflare Dashboard
+# Settings > Environment Variables
+# 
+# Required variables:
+# - VITE_APP_NAME
+# - VITE_APP_URL
+# - VITE_AI_PROVIDER
+# - VITE_AI_MODEL
+# - VITE_AI_API_KEY (or provider-specific key)
