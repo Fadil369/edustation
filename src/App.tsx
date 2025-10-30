@@ -7,10 +7,17 @@ import TeacherDashboard from './pages/TeacherDashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import Header from './components/Header'
 import { Toaster } from './components/ui/sonner'
+import LandingPage from './pages/LandingPage'
 
 function App() {
+  // state for current role
   const [currentRole, setCurrentRole] = useKV<UserRole | null>('currentRole', null)
   const [currentUser] = useKV('currentUser', 'Demo User')
+  const [showLanding, setShowLanding] = useState(true)
+
+  if (showLanding) {
+    return <LandingPage onContinue={() => setShowLanding(false)} />
+  }
 
   if (!currentRole) {
     return (
@@ -23,8 +30,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header 
-        role={currentRole} 
+      <Header
+        role={currentRole}
         userName={currentUser || 'Demo User'}
         onRoleChange={setCurrentRole}
       />
