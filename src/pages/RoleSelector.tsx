@@ -12,21 +12,21 @@ export default function RoleSelector({ onSelectRole }: RoleSelectorProps) {
     {
       id: 'student' as UserRole,
       title: 'Student',
-      description: 'Access courses, submit assignments, and track your grades',
+      description: 'Access courses aligned with American and Arabic curricula, submit assignments, and track your progress',
       icon: BookOpen,
       color: 'bg-primary/10 text-primary hover:bg-primary/20',
     },
     {
       id: 'teacher' as UserRole,
       title: 'Teacher',
-      description: 'Create courses, manage assignments, and grade student work',
+      description: 'Create engaging lessons, manage assignments, and guide student growth',
       icon: ChalkboardTeacher,
       color: 'bg-secondary/10 text-secondary hover:bg-secondary/20',
     },
     {
       id: 'admin' as UserRole,
       title: 'Admin',
-      description: 'View analytics and manage platform-wide settings',
+      description: 'View analytics and manage school-wide platform settings',
       icon: UserGear,
       color: 'bg-accent/10 text-accent hover:bg-accent/20',
     },
@@ -40,7 +40,7 @@ export default function RoleSelector({ onSelectRole }: RoleSelectorProps) {
             <div className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center">
               <BookOpen className="h-7 w-7 text-primary-foreground" weight="bold" />
             </div>
-            <h1 className="text-4xl font-bold tracking-tight">EduFlow</h1>
+            <h1 className="text-4xl font-bold tracking-tight">BrainSAIT EduFlow - Ajyal</h1>
           </div>
           <p className="text-lg text-muted-foreground">
             Select your role to continue

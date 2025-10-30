@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import { useKV } from '@github/spark/hooks'
 import { UserRole } from './lib/types'
+import LandingPage from './pages/LandingPage'
 import RoleSelector from './pages/RoleSelector'
 import StudentDashboard from './pages/StudentDashboard'
 import TeacherDashboard from './pages/TeacherDashboard'
@@ -9,9 +9,21 @@ import Header from './components/Header'
 import { Toaster } from './components/ui/sonner'
 
 function App() {
+  const [showLanding, setShowLanding] = useKV('showLanding', true)
   const [currentRole, setCurrentRole] = useKV<UserRole | null>('currentRole', null)
   const [currentUser] = useKV('currentUser', 'Demo User')
 
+  // Show landing page on first visit
+  if (showLanding) {
+    return (
+      <>
+        <LandingPage onContinue={() => setShowLanding(false)} />
+        <Toaster />
+      </>
+    )
+  }
+
+  // Show role selector if no role selected
   if (!currentRole) {
     return (
       <>
@@ -21,10 +33,11 @@ function App() {
     )
   }
 
+  // Show dashboard based on selected role
   return (
     <div className="min-h-screen bg-background">
-      <Header 
-        role={currentRole} 
+      <Header
+        role={currentRole}
         userName={currentUser || 'Demo User'}
         onRoleChange={setCurrentRole}
       />
