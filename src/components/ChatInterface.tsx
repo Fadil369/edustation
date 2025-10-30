@@ -125,8 +125,8 @@ export default function ChatInterface({ agentType, context, onClose }: ChatInter
           </div>
         </div>
         <div className="flex flex-wrap gap-1 pt-2">
-          {agentConfig.capabilities.slice(0, 3).map((capability, index) => (
-            <Badge key={index} variant="secondary" className="text-xs">
+          {agentConfig.capabilities.slice(0, 3).map((capability) => (
+            <Badge key={capability} variant="secondary" className="text-xs">
               {capability}
             </Badge>
           ))}
